@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>统一资源库</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-row">
+      <a class="brand" href="#/"><img src="./favicon.svg" alt="" width="34" height="34">统一资源库</a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#/" data-view="catalog">全部资源</a>
+        <a href="#/favorites" data-view="favorites">我的收藏</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="tools" aria-label="搜索与筛选">
+      <h1 id="heading" tabindex="-1">全部资源</h1>
+      <form id="filters" role="search">
+        <label class="search"><span class="sr-only">搜索资源</span><input type="search" id="query" placeholder="搜索标题、标签或关键词" autocomplete="off"></label>
+        <div class="filter-row">
+          <label>分类<select id="category"><option value="all">全部分类</option></select></label>
+          <label>平台<select id="provider"><option value="all">全部平台</option><option value="baidu">百度网盘</option><option value="quark">夸克网盘</option><option value="both">百度与夸克</option><option value="other">其他平台</option></select></label>
+          <label>链接<select id="status"><option value="all">全部状态</option><option value="verified">已核验</option><option value="has_links">有链接</option></select></label>
+          <label>排序<select id="sort"><option value="default">默认排序</option><option value="newest">最新优先</option><option value="title">按标题</option></select></label>
+        </div>
+      </form>
+    </section>
+    <div class="result-row"><p id="result" role="status">正在加载资源…</p><button id="retry" type="button" hidden>重试</button></div>
+    <section id="cards" class="grid" aria-label="资源列表" aria-busy="true"></section>
+    <nav id="pagination" class="pagination" aria-label="分页" hidden></nav>
+    <button id="more" type="button" hidden>加载更多</button>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <header class="dialog-header"><h2 id="detail-title"></h2><form method="dialog"><button autofocus>关闭</button></form></header>
+    <div id="detail-content" class="dialog-content"></div>
+  </dialog>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <header class="dialog-header"><h2 id="preview-title">图片预览</h2><form method="dialog"><button autofocus>关闭</button></form></header>
+    <div id="preview-content" class="dialog-content"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="wrap">请启用 JavaScript 以浏览资源库。</p></noscript>
+</body>
+</html>
