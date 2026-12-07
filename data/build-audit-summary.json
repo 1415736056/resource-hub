@@ -1,1 +1,1 @@
-{"sources":{"batch_excel":12676,"aqiso":5150,"baidu_music":6339,"shengyu":486},"merged":7112,"missingCovers":542,"issues":{"source_excluded":354,"missing_title":1,"aggregate_review":254,"share_scope_review":1621,"merged":3852,"missing_cover":542},"linkStatuses":{"unknown":18727,"verified":3997}}
+{"sources":{"aqiso":5150,"baidu_music":6339},"merged":321,"missingCovers":298,"issues":{"source_excluded":354,"missing_title":1,"share_scope_review":444,"aggregate_review":21,"merged":294,"missing_cover":298},"linkStatuses":{"unknown":16198}}
